@@ -1,0 +1,184 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(
+        ellipse at bottom,
+        #19394e,
+        #080e23 80%
+    );
+    color: #f5d58b;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    margin: auto;
+    padding: 100px 25px 40px;
+}
+
+.subtitle {
+    font-size: 16px;
+    letter-spacing: 6px;
+    margin-bottom: 10px;
+}
+
+.year {
+    font-size: clamp(80px, 20vw, 130px);
+    color: #ffd77d;
+    text-shadow: 0 0 30px #e9b949;
+    animation: glow 3s infinite alternate;
+}
+
+h2 {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.tree {
+    font-size: 120px;
+    margin: 20px 0;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #ffda7780);
+}
+
+.greeting {
+    font-size: 19px;
+    color: #fff7e5;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.gift-btn {
+    background: linear-gradient(
+        135deg, #ffe5a0, #c99b39
+    );
+    color: #172139;
+    padding: 16px 30px;
+    border-radius: 40px;
+    font-size: 18px;
+    box-shadow: 0 0 25px #d4af3750;
+}
+
+.gift-btn:hover {
+    transform: scale(1.06);
+}
+
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 15px;
+    z-index: 10;
+    background: #ffffff15;
+    color: #ffd77d;
+    border: 1px solid #d4af37;
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 14px;
+}
+
+.letter {
+    display: none;
+    margin-top: 35px;
+    padding: 30px 20px;
+    background: #ffffff0c;
+    border: 1px solid #d4af37;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px #d4af3720;
+}
+
+.letter.show {
+    display: block;
+    animation: appear 1.2s ease;
+}
+
+.letter p {
+    color: #fff5df;
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 18px 0;
+}
+
+.signature {
+    color: #ffd77d;
+    font-size: 20px;
+    font-style: italic;
+    margin-top: 30px;
+    line-height: 1.8;
+}
+
+footer {
+    margin-top: 40px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+#snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: white;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    from {
+        transform: translateY(-20px) rotate(0deg);
+    }
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 15px #d4af37;
+    }
+    to {
+        text-shadow: 0 0 45px #ffdf80;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
